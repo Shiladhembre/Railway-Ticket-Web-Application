@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <main class="p-8 ml-72">
+    <h1 class="text-2xl font-bold mb-4">My Booking History</h1>
+    <% if (successMessages && successMessages.length) { %>
+      <div class="mb-4 rounded-md bg-emerald-100 border border-emerald-500 px-3 py-2 text-sm text-emerald-800">
+        <% successMessages.forEach(function(msg){ %><p><%= msg %></p><% }) %>
+      </div>
+    <% } %>
+    <% if (errorMessages && errorMessages.length) { %>
+      <div class="mb-4 rounded-md bg-red-100 border border-red-500 px-3 py-2 text-sm text-red-800">
+        <% errorMessages.forEach(function(msg){ %><p><%= msg %></p><% }) %>
+      </div>
+    <% } %>
+
+    <table class="min-w-full bg-white shadow rounded">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="p-3">Booking ID</th>
+          <th class="p-3">Train</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Payment</th>
+          <th class="p-3">Date</th>
+          <th class="p-3">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (ticket && ticket.length) { %>
+          <% ticket.forEach(function(value){ %>
+            <tr class="border-b">
+              <td class="p-3"><%= value.bookingId %></td>
+              <td class="p-3"><%= value.fromStation %> to <%= value.toStation %></td>
+              <td class="p-3"><%= value.status %></td>
+              <td class="p-3"><%= value.paymentMethod %></td>
+              <td class="p-3"><%= new Date(value.createdAt).toLocaleString() %></td>
+              <td class="p-3">
+                <a href="/ticket/<%= value._id %>" class="text-indigo-600 mr-3">View</a>
+                <% if (value.status !== "CANCELLED") { %>
+                  <form action="/booking/cancel/<%= value._id %>" method="post" class="inline">
+                    <button class="text-red-600">Cancel Ticket</button>
+                  </form>
+                <% } else { %>
+                  <span class="text-gray-500">Cancelled</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="6" class="p-4 text-gray-500">No bookings yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

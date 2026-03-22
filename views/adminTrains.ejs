@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Trains</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <main class="p-8 ml-72">
+    <h1 class="text-2xl font-bold mb-4">Admin - Add Train Route</h1>
+    <form action="/admin/trains" method="post" class="grid grid-cols-2 gap-3 bg-white p-4 rounded shadow">
+      <input name="fromStation" placeholder="From station" required class="border p-2 rounded">
+      <input name="toStation" placeholder="To station" required class="border p-2 rounded">
+      <input name="distance" type="number" placeholder="Distance" required class="border p-2 rounded">
+      <input name="jTime" type="datetime-local" required class="border p-2 rounded">
+      <input name="trainRoute" type="number" placeholder="Train route number" required class="border p-2 rounded">
+      <input name="totalSeats" type="number" min="1" placeholder="Total seats" required class="border p-2 rounded">
+      <button class="col-span-2 bg-indigo-600 text-white py-2 rounded">Add Train</button>
+    </form>
+
+    <h2 class="text-xl font-semibold mt-8 mb-3">All Train Routes</h2>
+    <table class="min-w-full bg-white shadow rounded">
+      <thead><tr class="text-left border-b"><th class="p-3">Route</th><th class="p-3">From</th><th class="p-3">To</th><th class="p-3">Seats</th></tr></thead>
+      <tbody>
+        <% trains.forEach(function(train){ %>
+          <tr class="border-b">
+            <td class="p-3">#<%= train.trainRoute %></td>
+            <td class="p-3"><%= train.fromStation %></td>
+            <td class="p-3"><%= train.toStation %></td>
+            <td class="p-3"><%= train.availableSeats %>/<%= train.totalSeats %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

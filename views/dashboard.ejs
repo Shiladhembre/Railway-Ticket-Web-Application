@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <main class="p-6 sm:p-10 space-y-6 ml-72">
+    <div class="bg-blue-100 w-full text-center rounded">
+      <h1 class="text-3xl font-semibold text-black p-4">Railway Dashboard</h1>
+    </div>
+
+    <section class="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div class="p-6 bg-white shadow rounded"><p class="text-gray-500">Total Bookings</p><p class="text-3xl font-bold"><%= analytics.totalBookings %></p></div>
+      <div class="p-6 bg-white shadow rounded"><p class="text-gray-500">Total Users</p><p class="text-3xl font-bold"><%= analytics.totalUsers %></p></div>
+      <div class="p-6 bg-white shadow rounded"><p class="text-gray-500">My Bookings</p><p class="text-3xl font-bold"><%= analytics.userBookingCount %></p></div>
+      <div class="p-6 bg-white shadow rounded"><p class="text-gray-500">Top Routes</p><p class="text-sm text-gray-600"><%= analytics.popularRoutes.length %> routes</p></div>
+    </section>
+
+    <section class="bg-white p-6 shadow rounded">
+      <h2 class="text-xl font-semibold mb-3">Popular Routes</h2>
+      <% if (analytics.popularRoutes.length) { %>
+        <ul class="space-y-2">
+          <% analytics.popularRoutes.forEach(function(route){ %>
+            <li class="border-b pb-2">
+              #<%= route.train.trainRoute %> - <%= route.train.fromStation %> to <%= route.train.toStation %>
+              <span class="text-gray-500">(<%= route.bookings %> bookings)</span>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p class="text-gray-500">No bookings yet.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

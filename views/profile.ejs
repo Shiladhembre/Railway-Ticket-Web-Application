@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#0f172a] min-h-screen">
+
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <%- include('partials/sidebar') %>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex justify-center items-center p-8">
+
+    <!-- Profile Card -->
+    <div class="w-full max-w-4xl bg-[#1f2937] rounded-2xl shadow-xl p-10">
+
+      <!-- Header -->
+      <div class="flex items-center gap-6">
+
+        <!-- Profile Image -->
+        <div class="w-28 h-28 rounded-full border-4 border-indigo-500 overflow-hidden">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <div>
+          <h2 class="text-3xl font-bold text-white">
+            <%= user.userName %>
+          </h2>
+
+          <p class="text-gray-400 mt-2">
+            User ID:
+            <span class="text-gray-300">
+              <%= String(user._id).replace(/\D/g,'').slice(0,12) %>
+            </span>
+          </p>
+        </div>
+
+      </div>
+
+      <hr class="my-8 border-gray-700">
+
+      <!-- Info Section -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+          <p class="text-gray-400 text-sm">Email</p>
+          <p class="text-white font-medium"><%= user.email %></p>
+        </div>
+
+        <div>
+          <p class="text-gray-400 text-sm">Phone</p>
+          <p class="text-white font-medium">
+            <%= user.phone || 'Not provided' %>
+          </p>
+        </div>
+
+        <div>
+          <p class="text-gray-400 text-sm">Role</p>
+          <p class="text-green-400 font-semibold uppercase">
+            <%= user.role || 'User' %>
+          </p>
+        </div>
+
+        <div>
+          <p class="text-gray-400 text-sm">Joined</p>
+          <p class="text-white font-medium">
+            <%= user.createdAt ? new Date(user.createdAt).toDateString() : 'N/A' %>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="mt-10 flex gap-4">
+
+        <a href="/dashboard"
+           class="flex-1 text-center bg-indigo-600 py-3 rounded-xl text-white hover:bg-indigo-500 transition">
+          Back
+        </a>
+
+        <a href="/api/auth/logout"
+           class="flex-1 text-center bg-red-500 py-3 rounded-xl text-white hover:bg-red-400 transition">
+          Logout
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

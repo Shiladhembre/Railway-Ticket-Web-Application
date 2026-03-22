@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Bookings</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <main class="p-8 ml-72">
+    <h1 class="text-2xl font-bold mb-4">Admin - All Bookings</h1>
+    <table class="min-w-full bg-white shadow rounded">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="p-3">Booking ID</th>
+          <th class="p-3">User</th>
+          <th class="p-3">Route</th>
+          <th class="p-3">Status</th>
+          <th class="p-3">Payment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(function(item){ %>
+          <tr class="border-b">
+            <td class="p-3"><%= item.bookingId %></td>
+            <td class="p-3"><%= item.userId?.userName || 'Unknown' %> (<%= item.userId?.email || '-' %>)</td>
+            <td class="p-3"><%= item.fromStation %> to <%= item.toStation %></td>
+            <td class="p-3"><%= item.status %></td>
+            <td class="p-3"><%= item.paymentMethod %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

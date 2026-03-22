@@ -1,0 +1,67 @@
+<div class="max-w-md mx-auto mt-20 bg-white border-2 border-dashed border-gray-400 rounded-lg shadow-lg p-5 font-sans">
+
+  <!-- Header -->
+  <div class="text-center border-b pb-3 mb-4">
+    <h2 class="text-xl font-bold text-gray-800">GENERAL TICKET</h2>
+    <p class="text-sm text-gray-500">Indian Railways</p>
+  </div>
+
+  <!-- Ticket Info -->
+  <div class="grid grid-cols-2 gap-y-3 text-sm text-gray-700">
+
+    <div>
+      <p class="text-gray-500">From</p>
+      <p class="font-semibold"><%= ticket.fromStation %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">To</p>
+      <p class="font-semibold"><%= ticket.toStation %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Passengers</p>
+      <p class="font-semibold"><%= ticket.nop %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Total Amount</p>
+      <p class="font-semibold text-green-600">₹<%= ticket.totalAmount %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Distance</p>
+      <p class="font-semibold"><%= ticket.distance %> km</p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Train Route</p>
+      <p class="font-semibold"><%= ticket.trainRoute %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Journey Date</p>
+      <p class="font-semibold"><%= new Date(ticket.jDate).toDateString() %></p>
+    </div>
+
+    <div>
+      <p class="text-gray-500">Ticket ID (PNR)</p>
+      <p class="font-semibold tracking-widest"><%= ticket.ticketId %></p>
+    </div>
+
+    <div class="col-span-2">
+      <p class="text-gray-500">Booked At</p>
+      <p class="font-semibold tracking-widest">
+        <%= ticket.bookingDateTime ? new Date(ticket.bookingDateTime).toLocaleString() : new Date(ticket.createdAt).toLocaleString() %>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="border-t mt-4 pt-3 text-center text-xs text-gray-500">
+    <p>This ticket is valid only on the date of journey</p>
+    <p class="mt-1 font-semibold text-gray-700">Happy Journey 🚆</p>
+  </div>
+
+</div>

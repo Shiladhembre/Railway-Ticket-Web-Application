@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <main class="max-w-3xl ml-72 mr-8 mt-12 p-6 bg-white shadow rounded">
+    <h1 class="text-2xl font-bold mb-4">Complete Payment</h1>
+    <p class="text-gray-600 mb-1">Route: <%= pendingBooking.fromStation %> to <%= pendingBooking.toStation %></p>
+    <p class="text-gray-600 mb-1">Passengers: <%= pendingBooking.nop %></p>
+    <p class="text-gray-600 mb-6">Amount: INR <%= pendingBooking.totalAmount.toFixed(2) %></p>
+
+    <form action="/payment/<%= pendingBooking.trainId %>" method="post" id="paymentForm">
+      <div class="space-y-3">
+        <label class="block border rounded p-3">
+          <input type="radio" name="paymentMethod" value="UPI" required> UPI
+        </label>
+        <label class="block border rounded p-3">
+          <input type="radio" name="paymentMethod" value="CARD" required> Card
+        </label>
+      </div>
+      <button id="payBtn" class="mt-6 px-5 py-2 bg-indigo-600 text-white rounded">Pay & Confirm</button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("paymentForm");
+    const button = document.getElementById("payBtn");
+    form.addEventListener("submit", function () {
+      button.disabled = true;
+      button.textContent = "Processing payment...";
+      button.classList.add("opacity-70", "cursor-not-allowed");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Ticket</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/sidebar') %>
+  <section class="max-w-5xl p-6 ml-72 mr-8 bg-gray-800 rounded-md shadow-md mt-12">
+    <h1 class="text-2xl font-bold text-white">Book Your Journey</h1>
+
+    <% if (errorMessages && errorMessages.length) { %>
+      <div class="mb-4 mt-4 rounded-md bg-red-900/40 border border-red-500 px-3 py-2 text-sm text-red-100">
+        <ul class="list-disc list-inside">
+          <% errorMessages.forEach(function(msg){ %><li><%= msg %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/bookTicket" method="get" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+      <input name="fromStation" value="<%= filters?.fromStation || '' %>" placeholder="From station"
+        class="w-full px-3 py-2 rounded bg-white text-gray-800">
+      <input name="toStation" value="<%= filters?.toStation || '' %>" placeholder="To station"
+        class="w-full px-3 py-2 rounded bg-white text-gray-800">
+      <button class="px-4 py-2 bg-indigo-500 text-white rounded">Search Trains</button>
+    </form>
+
+    <form action="/api/train/bookTicket" method="post" class="mt-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="sm:col-span-2">
+          <label class="text-white" for="trainId">Available Routes</label>
+          <select id="trainId" name="trainId" required
+            class="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border rounded-md">
+            <option value="">Select route</option>
+            <% trainRoute.forEach((value)=> { %>
+              <option value="<%= value._id %>">
+                #<%= value.trainRoute %> - <%= value.fromStation %> to <%= value.toStation %> (Seats: <%= value.availableSeats %>/<%= value.totalSeats %>)
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-white" for="jDate">Journey Date</label>
+          <input id="jDate" type="date" name="jDate" required class="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border rounded-md">
+        </div>
+        <div>
+          <label class="text-white" for="trainType">Train Type</label>
+          <select id="trainType" name="trainType" class="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border rounded-md">
+            <option value="General">General</option>
+            <option value="Express">Express</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-white" for="nop">No. of Passengers</label>
+          <input id="nop" type="number" name="nop" min="1" required class="block w-full px-4 py-2 mt-2 text-gray-700 bg-white border rounded-md">
+        </div>
+      </div>
+
+      <div class="flex justify-end mt-6">
+        <button class="px-6 py-2 text-white bg-blue-500 rounded-md">Book Ticket</button>
+      </div>
+    </form>
+  </section>
+</body>
+</html>

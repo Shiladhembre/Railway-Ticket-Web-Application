@@ -1,0 +1,84 @@
+<aside class="flex flex-col w-64 min-h-screen bg-gray-800 fixed left-0 top-0">
+
+  <!-- Logo -->
+  <a href="/dashboard" class="h-20 flex items-center gap-3 px-4 bg-blue-600">
+    <img src="/OIP.jpg" class="h-12 w-12 object-contain" alt="Logo">
+    <span class="text-white text-lg font-semibold">
+      Ticket Booking<br>System
+    </span>
+  </a>
+
+  <div class="flex-grow flex flex-col justify-between text-gray-300">
+
+    <nav class="flex flex-col mx-4 my-6 space-y-3">
+
+      <!-- Dashboard -->
+      <a href="/dashboard"
+         class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+         <%= currentPath === '/dashboard'
+            ? 'bg-indigo-600 text-white border-l-4 border-white'
+            : 'hover:bg-gray-700 hover:text-white' %>">
+         Dashboard
+      </a>
+
+      <% if (currentUser && currentUser.role === 'admin') { %>
+
+        <!-- Admin Links -->
+        <a href="/admin/trains"
+           class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+           <%= currentPath === '/admin/trains'
+              ? 'bg-indigo-600 text-white border-l-4 border-white'
+              : 'hover:bg-gray-700 hover:text-white' %>">
+           Manage Trains
+        </a>
+
+        <a href="/admin/bookings"
+           class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+           <%= currentPath === '/admin/bookings'
+              ? 'bg-indigo-600 text-white border-l-4 border-white'
+              : 'hover:bg-gray-700 hover:text-white' %>">
+           All Bookings
+        </a>
+
+      <% } else { %>
+
+        <!-- User Links -->
+        <a href="/bookTicket"
+           class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+           <%= currentPath === '/bookTicket'
+              ? 'bg-indigo-600 text-white border-l-4 border-white'
+              : 'hover:bg-gray-700 hover:text-white' %>">
+           Book Tickets
+        </a>
+
+        <a href="/my-bookings"
+           class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+           <%= currentPath === '/my-bookings'
+              ? 'bg-indigo-600 text-white border-l-4 border-white'
+              : 'hover:bg-gray-700 hover:text-white' %>">
+           My Bookings
+        </a>
+
+      <% } %>
+
+      <!-- Profile -->
+      <a href="/profile"
+         class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+         <%= currentPath === '/profile'
+            ? 'bg-indigo-600 text-white border-l-4 border-white'
+            : 'hover:bg-gray-700 hover:text-white' %>">
+         Profile
+      </a>
+
+      <!-- Logout -->
+      <a href="/api/auth/logout"
+         class="flex items-center px-4 py-3 rounded-lg transition-all duration-200
+         hover:bg-red-600 hover:text-white">
+         Logout
+      </a>
+
+    </nav>
+
+  </div>
+
+</aside>
