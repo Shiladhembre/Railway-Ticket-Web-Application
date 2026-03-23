@@ -4,7 +4,7 @@ const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const flash = require("connect-flash");
 
-require("dotenv").config({ path: require("path").join(__dirname, "../.env") });
+require("dotenv").config();
 
 const app = express();
 
